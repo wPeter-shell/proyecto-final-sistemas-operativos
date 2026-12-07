@@ -1,0 +1,9 @@
+Package: infoproyecto
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3
+Maintainer: Wagner Peter <wxpc0004@ce.pucmm.edu.do>
+Description: Muestra ID, nombre y correo de los integrantes
+ Proyecto Final de Sistemas Operativos ICC331, PUCMM.
