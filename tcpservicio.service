@@ -1,0 +1,30 @@
+[Unit]
+Description=Servicio TCP Proyecto Final SO (10159994-Nunez)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tcpservicio
+Group=tcpservicio
+EnvironmentFile=/etc/tcpservicio/servicio.conf
+ExecStart=/usr/bin/python3 -u /opt/tcpservicio/servidor.py
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+# Limites de recursos
+MemoryMax=100M
+MemorySwapMax=0
+CPUQuota=30%
+
+# Seguridad extra
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/tcpservicio
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
